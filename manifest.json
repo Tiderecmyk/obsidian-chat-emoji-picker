@@ -1,0 +1,10 @@
+{
+  "id": "chat-emoji-picker",
+  "name": "Chat Emoji Picker",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Add a categorized emoji picker to Copilot chat, insert emoji at the caret, and remember recent selections locally without network requests.",
+  "author": "tide",
+  "authorUrl": "https://github.com/Tiderecmyk",
+  "isDesktopOnly": true
+}

@@ -1,0 +1,167 @@
+/* 对话表情选择器（chat-emoji-picker）样式；全部使用 Obsidian 主题变量，跟随主题明暗/暖色 */
+
+button.cep-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex: 0 0 auto;
+  line-height: 1;
+  font-size: 16px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+button.cep-trigger:hover,
+button.cep-trigger.is-open {
+  background: var(--background-modifier-hover);
+  color: var(--text-accent);
+}
+button.cep-trigger:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+button.cep-trigger .svg-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.cep-panel {
+  position: fixed;
+  z-index: var(--layer-menu, 65);
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.18);
+  animation: cep-pop 0.12s ease-out;
+  font-family: inherit;
+  user-select: none;
+}
+@keyframes cep-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cep-panel {
+    animation: none;
+  }
+}
+
+.cep-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  margin-bottom: 6px;
+}
+button.cep-tab {
+  flex: 1 0 auto;
+  height: auto;
+  min-height: 0;
+  padding: 4px 7px;
+  margin: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+button.cep-tab:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+button.cep-tab.is-active {
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.cep-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  max-height: 232px;
+  overflow-y: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--background-modifier-border) transparent;
+}
+.cep-grid::-webkit-scrollbar {
+  width: 6px;
+}
+.cep-grid::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+.cep-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+button.cep-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.08s ease, transform 0.08s ease;
+}
+button.cep-emoji:hover {
+  background: var(--background-modifier-hover);
+  transform: scale(1.12);
+}
+button.cep-emoji:active {
+  transform: scale(0.96);
+}
+button.cep-emoji:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.cep-foot {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--background-modifier-border);
+  color: var(--text-faint);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
